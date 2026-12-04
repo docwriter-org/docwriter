@@ -2,7 +2,12 @@
 	"name": "docwriter",
 	"version": "0.0.1",
 	"license": "MIT",
-	"description": "A shared writing workspace for you and an AI agent",
+	"description": "DocWriter is a human-first editor designed for writing with AI agents.",
+	"homepage": "https://docwriter.org",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/docwriter-org/docwriter.git"
+	},
 	"type": "module",
 	"engines": {
 		"node": "^20.19 || ^22.12 || >=24"

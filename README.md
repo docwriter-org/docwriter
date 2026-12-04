@@ -5,13 +5,7 @@
 <h1 align="center">DocWriter</h1>
 
 <p align="center">
-  <strong>Reimagining AI-assisted writing to let you:</strong>
-</p>
-
-<p align="center">
-  Keep more of your voice and reduce AI slop.<br />
-  Work alongside the agent in the same live draft, at the same time.<br />
-  Dynamically reconfigure agency as the writing process changes.
+  DocWriter is a human-first editor designed for writing with AI agents.
 </p>
 
 <p align="center">
@@ -26,7 +20,7 @@
   <img src="docs/images/intro-flow.gif" width="900" alt="A writer keeps working while reviewing an agent edit in DocWriter" />
 </p>
 
-DocWriter is a local writing app where you and an AI agent work alongside each other in the same draft. Write while the agent researches, comments, or proposes changes. Review agent work beside the text, then accept, reject, or respond.
+DocWriter is a human-first editor designed for writing with AI agents. Most AI writing tools are built around the agent. DocWriter is built around you: its interface helps you keep track of what agents are doing and steer them easily. You work on your own schedule, reviewing agent comments and edits when you're ready instead of waiting on the agent.
 
 Your writing stays in ordinary project files that you can open with other editors, track with Git, and move between computers.
 
@@ -82,4 +76,4 @@ Read [Contributor setup](https://docs.docwriter.org/contribute/setup) for restar
 
 ## About the project
 
-DocWriter is an open source research project from the [Carnegie Mellon University Computer Science Department](https://cs.cmu.edu) and [UC Berkeley EECS](https://eecs.berkeley.edu).
+A project from the [Full Stack Data Lab](https://fsdatalab.github.io/), with researchers at the [Carnegie Mellon University Computer Science Department](https://cs.cmu.edu) and [UC Berkeley EECS](https://eecs.berkeley.edu).

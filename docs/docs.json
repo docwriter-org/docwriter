@@ -2,8 +2,20 @@
 	"$schema": "https://mintlify.com/docs.json",
 	"theme": "palm",
 	"name": "DocWriter",
-	"description": "A shared writing workspace for writers and AI agents.",
+	"description": "DocWriter is a human-first editor designed for writing with AI agents.",
 	"favicon": "/favicon.svg",
+	"seo": {
+		"indexing": "navigable",
+		"trailingSlash": false,
+		"organization": {
+			"name": "Full Stack Data Lab",
+			"url": "https://fsdatalab.github.io/",
+			"sameAs": [
+				"https://docwriter.org",
+				"https://github.com/docwriter-org/docwriter"
+			]
+		}
+	},
 	"logo": {
 		"light": "/logo/light.svg",
 		"dark": "/logo/dark.svg"
@@ -152,6 +164,7 @@
 			{
 				"header": "Institutions",
 				"items": [
+					{ "label": "Full Stack Data Lab", "href": "https://fsdatalab.github.io/" },
 					{ "label": "CMU CSD", "href": "https://cs.cmu.edu" },
 					{ "label": "UC Berkeley EECS", "href": "https://eecs.berkeley.edu" }
 				]
