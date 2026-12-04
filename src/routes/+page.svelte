@@ -3056,6 +3056,10 @@
 	}
 </script>
 
+<svelte:head>
+	<title>DocWriter</title>
+</svelte:head>
+
 <div class="app">
 	<header class="header">
 		<div class="header-left">

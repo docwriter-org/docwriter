@@ -1,0 +1,34 @@
+# DocWriter
+
+> DocWriter is a human-first editor designed for writing with AI agents.
+
+DocWriter is a human-first editor designed for writing with AI agents. Most AI writing tools are built around the agent. DocWriter is built around you: its interface helps you keep track of what agents are doing and steer them easily. You work on your own schedule, reviewing agent comments and edits when you're ready instead of waiting on the agent.
+
+A project from the [Full Stack Data Lab](https://fsdatalab.github.io/). Open source under the MIT license. Not DocuWriter.ai or docwriter.io.
+
+## How it works
+
+- Runs locally in your browser against your Markdown, plain text, or LaTeX files.
+- The agent comments or proposes edits beside the text; your file changes only after you accept.
+- Supports Claude, OpenAI, Codex, Cursor, and Pi using your existing accounts or API keys.
+- Supports writing rules, style references, skills, hooks, and configurable agent autonomy.
+
+## Links
+
+- [Website](https://docwriter.org/welcome)
+- [Documentation](https://docs.docwriter.org)
+- [Documentation llms.txt](https://docs.docwriter.org/llms.txt)
+- [GitHub repository](https://github.com/docwriter-org/docwriter)
+- [Plain writing skill](https://github.com/docwriter-org/plain-writing-skill)
+- [Full Stack Data Lab](https://fsdatalab.github.io/)
+
+## Documentation
+
+- [DocWriter Overview](https://docs.docwriter.org/introduction)
+- [Install](https://docs.docwriter.org/install)
+- [Connect a provider](https://docs.docwriter.org/connect-provider)
+- [Your first writing workflow](https://docs.docwriter.org/quickstart)
+- [Review edits](https://docs.docwriter.org/agent/review-edits)
+- [Edit an Overleaf project](https://docs.docwriter.org/guides/overleaf)
+- [Writing rules](https://docs.docwriter.org/customize/rules)
+- [Teach DocWriter your writing style](https://docs.docwriter.org/customize/style)
