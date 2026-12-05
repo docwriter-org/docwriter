@@ -15,6 +15,8 @@
 		OVERLEAF_GUIDE_URL,
 		PAGE_TITLE,
 		SOFTWARE_APPLICATION_JSON_LD,
+		WINE_LAB_NAME,
+		WINE_LAB_URL,
 		serializeJsonLd
 	} from './seo';
 
@@ -149,8 +151,11 @@
 		<p class="subtitle">{ONE_LINER}</p>
 		<p class="hero-copy">{LONGER_DESCRIPTION_BODY}</p>
 		<p class="attribution">
-			A project from the
+			A project by the
 			<a href={LAB_URL} target="_blank" rel="noopener noreferrer">{LAB_NAME}</a>
+			and the
+			<a href={WINE_LAB_URL} target="_blank" rel="noopener noreferrer">{WINE_LAB_NAME}</a>
+			at CMU
 		</p>
 		<div class="project-links" aria-label="Project resources">
 			{#each projects as project}

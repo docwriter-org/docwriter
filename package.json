@@ -3,6 +3,7 @@
 	"version": "0.0.1",
 	"license": "MIT",
 	"description": "DocWriter is a human-first editor designed for writing with AI agents.",
+	"author": "Full Stack Data Lab and WInE Lab at CMU",
 	"homepage": "https://docwriter.org",
 	"repository": {
 		"type": "git",

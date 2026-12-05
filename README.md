@@ -76,4 +76,4 @@ Read [Contributor setup](https://docs.docwriter.org/contribute/setup) for restar
 
 ## About the project
 
-A project from the [Full Stack Data Lab](https://fsdatalab.github.io/), with researchers at the [Carnegie Mellon University Computer Science Department](https://cs.cmu.edu) and [UC Berkeley EECS](https://eecs.berkeley.edu).
+A project by the [Full Stack Data Lab](https://fsdatalab.github.io/) and the [WInE Lab](https://www.cs.cmu.edu/~sherryw/group.html) at CMU, with researchers at the [Carnegie Mellon University Computer Science Department](https://cs.cmu.edu), the [CMU Human-Computer Interaction Institute](https://hcii.cmu.edu), and [UC Berkeley EECS](https://eecs.berkeley.edu).

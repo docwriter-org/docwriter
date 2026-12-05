@@ -6,6 +6,7 @@ import {
 	CANONICAL_URL,
 	DISAMBIGUATION,
 	LAB_NAME,
+	LAB_ORGANIZATIONS,
 	LAB_URL,
 	LONGER_DESCRIPTION,
 	ONE_LINER,
@@ -14,40 +15,52 @@ import {
 	REPO_URL,
 	SITE_URL,
 	SOFTWARE_APPLICATION_JSON_LD,
+	WINE_LAB_NAME,
+	WINE_LAB_URL,
 	serializeJsonLd
 } from './seo';
 
 const root = resolve('.');
 const readText = (relPath: string) => readFileSync(resolve(root, relPath), 'utf8');
 
+const BOTH_LABS_MD = `A project by the [${LAB_NAME}](${LAB_URL}) and the [${WINE_LAB_NAME}](${WINE_LAB_URL}) at CMU`;
+
 describe('DocWriter SEO and AEO metadata consistency', () => {
-	it('keeps approved copy aligned across README, docs, package metadata, and llms.txt', () => {
+	it('keeps approved copy and both lab credits aligned across README, docs, package metadata, and llms.txt', () => {
 		const pkg = JSON.parse(readText('package.json'));
 		expect(pkg.description).toBe(ONE_LINER);
+		expect(pkg.author).toBe(`${LAB_NAME} and ${WINE_LAB_NAME} at CMU`);
 		expect(pkg.homepage).toBe(SITE_URL);
 
 		const readme = readText('README.md');
 		expect(readme).toContain(ONE_LINER);
 		expect(readme).toContain(LONGER_DESCRIPTION);
-		expect(readme).toContain(`A project from the [${LAB_NAME}](${LAB_URL})`);
+		expect(readme).toContain(BOTH_LABS_MD);
 
 		const docsConfig = JSON.parse(readText('docs/docs.json'));
 		expect(docsConfig.description).toBe(ONE_LINER);
-		expect(docsConfig.seo.organization.name).toBe(LAB_NAME);
-		expect(docsConfig.seo.organization.url).toBe(LAB_URL);
+		expect(docsConfig.seo.organization.name).toBe(`${LAB_NAME} and ${WINE_LAB_NAME} at CMU`);
+		expect(docsConfig.seo.organization.sameAs).toContain(LAB_URL);
+		expect(docsConfig.seo.organization.sameAs).toContain(WINE_LAB_URL);
 		expect(docsConfig.seo.trailingSlash).toBe(false);
+
+		const footerLinks = docsConfig.footer.links.flatMap((group: { items: Array<{ href: string }> }) =>
+			group.items.map((item) => item.href)
+		);
+		expect(footerLinks).toContain(LAB_URL);
+		expect(footerLinks).toContain(WINE_LAB_URL);
 
 		const docsIntro = readText('docs/introduction.mdx');
 		expect(docsIntro).toContain(`description: "${ONE_LINER}"`);
 		expect(docsIntro).toContain(LONGER_DESCRIPTION);
 		expect(docsIntro).toContain(DISAMBIGUATION);
-		expect(docsIntro).toContain(`A project from the [${LAB_NAME}](${LAB_URL})`);
+		expect(docsIntro).toContain(BOTH_LABS_MD);
 
 		const llms = readText('static/llms.txt');
 		expect(llms).toContain(`> ${ONE_LINER}`);
 		expect(llms).toContain(LONGER_DESCRIPTION);
 		expect(llms).toContain(DISAMBIGUATION);
-		expect(llms).toContain(`A project from the [${LAB_NAME}](${LAB_URL})`);
+		expect(llms).toContain(BOTH_LABS_MD);
 		expect(llms).toContain(OVERLEAF_GUIDE_URL);
 		const markdownLinks = [...llms.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]);
 		expect(markdownLinks.length).toBeGreaterThan(0);
@@ -56,18 +69,20 @@ describe('DocWriter SEO and AEO metadata consistency', () => {
 		}
 	});
 
-	it('provides valid SoftwareApplication JSON-LD and escapes closing script tags', () => {
+	it('provides valid SoftwareApplication JSON-LD listing both labs as Organization entries', () => {
 		expect(SOFTWARE_APPLICATION_JSON_LD['@type']).toBe('SoftwareApplication');
 		expect(SOFTWARE_APPLICATION_JSON_LD.name).toBe('DocWriter');
 		expect(SOFTWARE_APPLICATION_JSON_LD.description).toBe(ONE_LINER);
 		expect(SOFTWARE_APPLICATION_JSON_LD.url).toBe(SITE_URL);
 		expect(SOFTWARE_APPLICATION_JSON_LD.codeRepository).toBe(REPO_URL);
 		expect(SOFTWARE_APPLICATION_JSON_LD.license).toBe('https://opensource.org/licenses/MIT');
-		expect(SOFTWARE_APPLICATION_JSON_LD.author).toEqual({
-			'@type': 'Organization',
-			name: LAB_NAME,
-			url: LAB_URL
-		});
+		expect(SOFTWARE_APPLICATION_JSON_LD.author).toEqual(LAB_ORGANIZATIONS);
+		expect(SOFTWARE_APPLICATION_JSON_LD.creator).toEqual(LAB_ORGANIZATIONS);
+		expect(SOFTWARE_APPLICATION_JSON_LD.publisher).toEqual(LAB_ORGANIZATIONS);
+		expect(LAB_ORGANIZATIONS).toEqual([
+			{ '@type': 'Organization', name: LAB_NAME, url: LAB_URL },
+			{ '@type': 'Organization', name: `${WINE_LAB_NAME} at CMU`, url: WINE_LAB_URL }
+		]);
 
 		const serialized = serializeJsonLd(SOFTWARE_APPLICATION_JSON_LD);
 		expect(serialized).not.toContain('</script>');

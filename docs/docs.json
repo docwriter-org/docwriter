@@ -8,10 +8,11 @@
 		"indexing": "navigable",
 		"trailingSlash": false,
 		"organization": {
-			"name": "Full Stack Data Lab",
-			"url": "https://fsdatalab.github.io/",
+			"name": "Full Stack Data Lab and WInE Lab at CMU",
+			"url": "https://docwriter.org",
 			"sameAs": [
-				"https://docwriter.org",
+				"https://fsdatalab.github.io/",
+				"https://www.cs.cmu.edu/~sherryw/group.html",
 				"https://github.com/docwriter-org/docwriter"
 			]
 		}
@@ -162,10 +163,12 @@
 				]
 			},
 			{
-				"header": "Institutions",
+				"header": "Labs and institutions",
 				"items": [
 					{ "label": "Full Stack Data Lab", "href": "https://fsdatalab.github.io/" },
+					{ "label": "WInE Lab (CMU HCII)", "href": "https://www.cs.cmu.edu/~sherryw/group.html" },
 					{ "label": "CMU CSD", "href": "https://cs.cmu.edu" },
+					{ "label": "CMU HCII", "href": "https://hcii.cmu.edu" },
 					{ "label": "UC Berkeley EECS", "href": "https://eecs.berkeley.edu" }
 				]
 			}
