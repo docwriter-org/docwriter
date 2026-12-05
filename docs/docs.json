@@ -2,8 +2,21 @@
 	"$schema": "https://mintlify.com/docs.json",
 	"theme": "palm",
 	"name": "DocWriter",
-	"description": "A shared writing workspace for writers and AI agents.",
+	"description": "DocWriter is a human-first editor designed for writing with AI agents.",
 	"favicon": "/favicon.svg",
+	"seo": {
+		"indexing": "navigable",
+		"trailingSlash": false,
+		"organization": {
+			"name": "Full Stack Data Lab and WInE Lab at CMU",
+			"url": "https://docwriter.org",
+			"sameAs": [
+				"https://fsdatalab.github.io/",
+				"https://www.cs.cmu.edu/~sherryw/group.html",
+				"https://github.com/docwriter-org/docwriter"
+			]
+		}
+	},
 	"logo": {
 		"light": "/logo/light.svg",
 		"dark": "/logo/dark.svg"
@@ -150,9 +163,12 @@
 				]
 			},
 			{
-				"header": "Institutions",
+				"header": "Labs and institutions",
 				"items": [
+					{ "label": "Full Stack Data Lab", "href": "https://fsdatalab.github.io/" },
+					{ "label": "WInE Lab (CMU HCII)", "href": "https://www.cs.cmu.edu/~sherryw/group.html" },
 					{ "label": "CMU CSD", "href": "https://cs.cmu.edu" },
+					{ "label": "CMU HCII", "href": "https://hcii.cmu.edu" },
 					{ "label": "UC Berkeley EECS", "href": "https://eecs.berkeley.edu" }
 				]
 			}
