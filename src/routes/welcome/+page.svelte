@@ -9,7 +9,6 @@
 		DOCS_URL,
 		LAB_NAME,
 		LAB_URL,
-		LONGER_DESCRIPTION_BODY,
 		OG_IMAGE_URL,
 		ONE_LINER,
 		OVERLEAF_GUIDE_URL,
@@ -149,7 +148,6 @@
 	<header class="hero">
 		<h1><LogoMark size={44} />DocWriter</h1>
 		<p class="subtitle">{ONE_LINER}</p>
-		<p class="hero-copy">{LONGER_DESCRIPTION_BODY}</p>
 		<p class="attribution">
 			A project by the
 			<a href={LAB_URL} target="_blank" rel="noopener noreferrer">{LAB_NAME}</a>
@@ -436,13 +434,6 @@
 		font-size: 18px;
 		line-height: 1.6;
 		color: #3d3a36;
-	}
-	.hero-copy {
-		max-width: 600px;
-		margin: 12px auto 0;
-		font-size: 14.5px;
-		line-height: 1.65;
-		color: #5d5953;
 	}
 	.attribution {
 		margin: 16px 0 0;

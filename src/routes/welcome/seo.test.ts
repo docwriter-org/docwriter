@@ -8,7 +8,6 @@ import {
 	LAB_NAME,
 	LAB_ORGANIZATIONS,
 	LAB_URL,
-	LONGER_DESCRIPTION,
 	ONE_LINER,
 	OVERLEAF_GUIDE_URL,
 	PAGE_TITLE,
@@ -34,7 +33,6 @@ describe('DocWriter SEO and AEO metadata consistency', () => {
 
 		const readme = readText('README.md');
 		expect(readme).toContain(ONE_LINER);
-		expect(readme).toContain(LONGER_DESCRIPTION);
 		expect(readme).toContain(BOTH_LABS_MD);
 
 		const docsConfig = JSON.parse(readText('docs/docs.json'));
@@ -52,18 +50,18 @@ describe('DocWriter SEO and AEO metadata consistency', () => {
 
 		const docsIntro = readText('docs/introduction.mdx');
 		expect(docsIntro).toContain(`description: "${ONE_LINER}"`);
-		expect(docsIntro).toContain(LONGER_DESCRIPTION);
 		expect(docsIntro).toContain(DISAMBIGUATION);
 		expect(docsIntro).toContain(BOTH_LABS_MD);
 
 		const llms = readText('static/llms.txt');
 		expect(llms).toContain(`> ${ONE_LINER}`);
-		expect(llms).toContain(LONGER_DESCRIPTION);
 		expect(llms).toContain(DISAMBIGUATION);
 		expect(llms).toContain(BOTH_LABS_MD);
 		expect(llms).toContain(OVERLEAF_GUIDE_URL);
-		for (const text of [readme, docsIntro, llms, LONGER_DESCRIPTION]) {
+		const welcomePage = readText('src/routes/welcome/+page.svelte');
+		for (const text of [readme, docsIntro, llms, welcomePage]) {
 			expect(text).not.toContain('Most AI writing tools');
+			expect(text).not.toContain('DocWriter is built around you');
 		}
 		const markdownLinks = [...llms.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]);
 		expect(markdownLinks.length).toBeGreaterThan(0);

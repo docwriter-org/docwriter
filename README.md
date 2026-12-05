@@ -20,7 +20,7 @@
   <img src="docs/images/intro-flow.gif" width="900" alt="A writer keeps working while reviewing an agent edit in DocWriter" />
 </p>
 
-DocWriter is a human-first editor designed for writing with AI agents. DocWriter is built around you: its interface helps you keep track of what agents are doing and steer them easily. You work on your own schedule, reviewing agent comments and edits when you're ready instead of waiting on the agent.
+DocWriter is a human-first editor designed for writing with AI agents.
 
 Your writing stays in ordinary project files that you can open with other editors, track with Git, and move between computers.
 
