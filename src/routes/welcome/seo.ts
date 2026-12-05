@@ -12,7 +12,7 @@ export const WINE_LAB_URL = 'https://www.cs.cmu.edu/~sherryw/group.html';
 export const PAGE_TITLE = 'DocWriter: human-first AI writing editor';
 export const ONE_LINER = 'DocWriter is a human-first editor designed for writing with AI agents.';
 export const LONGER_DESCRIPTION_BODY =
-	"Most AI writing tools are built around the agent. DocWriter is built around you: its interface helps you keep track of what agents are doing and steer them easily. You work on your own schedule, reviewing agent comments and edits when you're ready instead of waiting on the agent.";
+	"DocWriter is built around you: its interface helps you keep track of what agents are doing and steer them easily. You work on your own schedule, reviewing agent comments and edits when you're ready instead of waiting on the agent.";
 export const LONGER_DESCRIPTION = `${ONE_LINER} ${LONGER_DESCRIPTION_BODY}`;
 export const DISAMBIGUATION = 'Not DocuWriter.ai or docwriter.io.';
 

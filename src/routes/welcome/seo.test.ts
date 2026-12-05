@@ -62,6 +62,9 @@ describe('DocWriter SEO and AEO metadata consistency', () => {
 		expect(llms).toContain(DISAMBIGUATION);
 		expect(llms).toContain(BOTH_LABS_MD);
 		expect(llms).toContain(OVERLEAF_GUIDE_URL);
+		for (const text of [readme, docsIntro, llms, LONGER_DESCRIPTION]) {
+			expect(text).not.toContain('Most AI writing tools');
+		}
 		const markdownLinks = [...llms.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]);
 		expect(markdownLinks.length).toBeGreaterThan(0);
 		for (const href of markdownLinks) {

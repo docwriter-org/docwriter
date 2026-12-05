@@ -2,7 +2,7 @@
 
 > DocWriter is a human-first editor designed for writing with AI agents.
 
-DocWriter is a human-first editor designed for writing with AI agents. Most AI writing tools are built around the agent. DocWriter is built around you: its interface helps you keep track of what agents are doing and steer them easily. You work on your own schedule, reviewing agent comments and edits when you're ready instead of waiting on the agent.
+DocWriter is a human-first editor designed for writing with AI agents. DocWriter is built around you: its interface helps you keep track of what agents are doing and steer them easily. You work on your own schedule, reviewing agent comments and edits when you're ready instead of waiting on the agent.
 
 A project by the [Full Stack Data Lab](https://fsdatalab.github.io/) and the [WInE Lab](https://www.cs.cmu.edu/~sherryw/group.html) at CMU. Open source under the MIT license. Not DocuWriter.ai or docwriter.io.
 
