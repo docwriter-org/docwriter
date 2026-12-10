@@ -2,11 +2,11 @@
 /**
  * Merge origin/main into the current (landing) branch for CI.
  * Resolves recurring package.json conflicts by unioning landing-only
- * scripts/deps with main's updates, then regenerates package-lock.json.
+ * scripts/deps with main's updates, then updates main's package-lock.json.
  * CI-owned files on main always win (merge script + sync workflow).
  */
 import { execSync } from 'node:child_process';
-import { unlinkSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 
 const MERGE_MSG = 'chore: merge main into landing';
 const MAIN_REF = process.env.DOCWRITER_MAIN_REF || 'origin/main';
@@ -86,13 +86,9 @@ try {
 
 	if (conflicts.some((f) => f === 'package.json' || f === 'package-lock.json')) {
 		if (conflicts.includes('package.json')) mergePackageJson();
-		try {
-			unlinkSync('package-lock.json');
-		} catch {
-			/* already absent */
-		}
-		run('git add package.json');
-		run('git rm -f --cached package-lock.json 2>/dev/null || true');
+		// Start from main's lockfile, then let npm add the landing-only packages.
+		// npm can crash when it has to resolve every package without a lockfile.
+		run(`git show ${MAIN_REF}:package-lock.json > package-lock.json`);
 		run('npm install', { inherit: true });
 		run('git add package.json package-lock.json');
 	}
